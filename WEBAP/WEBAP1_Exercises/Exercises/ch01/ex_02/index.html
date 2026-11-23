@@ -9,10 +9,20 @@
         $(document).ready(function()
         {
             // TODO: #asHtml: insert the value of #content into #output with html()
-
+            $("#asHtml").click(function(){
+                var valueHTML = $("#content").val();
+                $("#output").html(valueHTML);
+            })
             // TODO: #asText: insert the value of #content into #output with text()
-
+            $("#asText").click(function(){
+                var valueTEXT = $("#content").val();
+                $("#output").text(valueTEXT);
+            })
             // TODO: #showSource: display the HTML of #output as text in #source
+            $("#showSource").click(function(){
+                var valueSOURCE = $("#content").val();
+                $("#source").text(valueSOURCE);
+            })
         });
     </script>
 </head>
