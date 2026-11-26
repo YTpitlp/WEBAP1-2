@@ -7,11 +7,45 @@
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
         $(document).ready(function()
-        {
-            // TODO: #calc: read #a, #b and #op, convert the values to numbers and display the result in #result
+{
+    $("#calc").click(function()
+    {
+        var n1 = parseFloat($("#a").val());
+        var n2 = parseFloat($("#b").val());
+        var operator = $("#op").val();
+        var result;
 
-            // TODO: error messages for invalid input and division by zero
-        });
+        $("#result").removeClass("error");
+
+        if (isNaN(n1) || isNaN(n2)) {
+            $("#result").text("Invalid input").addClass("error");
+            return;
+        }
+
+        if (operator == "/" && n2 == 0) {
+            $("#result").text("Division by zero is not allowed").addClass("error");
+            return;
+        }
+
+        if (operator == "+") {
+            result = n1 + n2;
+        }
+
+        if (operator == "-") {
+            result = n1 - n2;
+        }
+
+        if (operator == "*") {
+            result = n1 * n2;
+        }
+
+        if (operator == "/") {
+            result = n1 / n2;
+        }
+
+        $("#result").text(result);
+    });
+});
     </script>
 </head>
 <body>

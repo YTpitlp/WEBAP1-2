@@ -7,9 +7,12 @@
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
         $(document).ready(function()
+{
+        $("button#btn").click(function()
         {
-            // TODO: #load: load name.txt into #output
-        });
+            $("div#content").load("name.txt");
+       });
+});
     </script>
 </head>
 <body>

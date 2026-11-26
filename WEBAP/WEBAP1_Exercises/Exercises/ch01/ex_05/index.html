@@ -6,14 +6,61 @@
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
-            // TODO: #summary: display all values in the list #output
+        
+$(document).ready(function()
+{
+    // Show summary
+    $("#summary").click(function()
+    {
+        var name = $("#name").val();
+        var email = $("#email").val();
+        var sclass = $("#class").val();
+        var language = $("input[name='language']:checked").val();
+        var checkbox = $("#newsletter").prop("checked");
+        var remarks = $("#remarks").val();
 
-            // TODO: enable/disable #summary depending on the name field (event input)
+        if (checkbox == true) {
+            checkbox = "yes";
+        } else {
+            checkbox = "no";
+        }
 
-            // TODO: #reset: clear all fields and the list
-        });
+        $("#output").empty();
+
+        $("#output").append($("<li>").text("Name: " + name));
+        $("#output").append($("<li>").text("E-mail: " + email));
+        $("#output").append($("<li>").text("Class: " + sclass));
+        $("#output").append($("<li>").text("Language: " + language));
+        $("#output").append($("<li>").text("Newsletter: " + checkbox));
+        $("#output").append($("<li>").text("Remarks: " + remarks));
+    });
+
+    // Enable or disable summary button
+    $("#name").on("input", function()
+    {
+        if ($("#name").val() == "") {
+            $("#summary").prop("disabled", true);
+        } else {
+            $("#summary").prop("disabled", false);
+        }
+    });
+
+    // Reset
+    $("#reset").click(function()
+    {
+        $("#name").val("");
+        $("#email").val("");
+        $("#class").val("");
+        $("#remarks").val("");
+
+        $("input[name='language'][value='EN']").prop("checked", true);
+        $("#newsletter").prop("checked", false);
+
+        $("#output").empty();
+        $("#summary").prop("disabled", true);
+    });
+});
+ 
     </script>
 </head>
 <body>
