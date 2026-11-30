@@ -9,6 +9,18 @@
         $(document).ready(function()
         {
             // TODO: load only the corresponding div of content.html into #output
+            $("#welcome").click(function(){
+                $("#output").load("content.html #welcome");
+            });
+            $("#news").click(function(){
+                $("#output").load("content.html #news");
+            });
+            $("#about").click(function(){
+                $("#output").load("content.html #about");
+            });
+            $("#question").click(function(){
+                $("#output").load("content.html #question");
+            });
         });
     </script>
 </head>
